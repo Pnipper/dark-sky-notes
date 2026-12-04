@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Sky Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, awed, a little nerdy. IDEA: an observer's logbook under a real night sky.
+   PICTURE: a full-bleed horizon at night, Milky Way band, a small telescope on the ridge.
+   COLOUR+TYPE: deep night ground in both themes, starlight ink, one warm gold accent; Space Grotesk + Inter.
+   LAYOUT: scene band, then the working sky forecast, gallery, gear, about, footer. */
+:root{color-scheme:dark;--bg:#07090f;--panel:#0e121b;--line:#1f2533;--ink:#ece9e2;--dim:#a6abb7;--faint:#8c92a0;--acc:#f2c46d;--good:#7bd88f;--fair:#f2c46d;--poor:#e5737a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(48px,6vw,88px) 0}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.note{font-size:13px;color:var(--faint);margin:12px 0 0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:min(86vh,760px);display:flex;flex-direction:column;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.nav{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px;padding:24px 0}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 21px 'Space Grotesk',sans-serif}
+.links{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}
+.links a{color:var(--dim);text-decoration:none;font-size:15px;padding:10px 0}
+.links a:hover{color:var(--ink)}
+.links a.cta{color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:10px 18px}
+.hero-copy{position:relative;margin-top:auto;padding:0 0 clamp(56px,9vw,120px);max-width:640px}
+.hero-copy h1{font-size:clamp(40px,6vw,72px);letter-spacing:-.02em}
+.hero-copy p{font-size:18px;color:var(--dim);max-width:520px;margin:20px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--acc);color:#07090f;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #333b4c}
+.hero .btn{margin-top:32px}
+</style>
+<header class="hero">
+<svg class="sky" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<radialGradient id="glow" cx="70%" cy="35%" r="55%"><stop offset="0" stop-color="#2a2350" stop-opacity=".9"/><stop offset=".5" stop-color="#151a38" stop-opacity=".5"/><stop offset="1" stop-color="#07090f" stop-opacity="0"/></radialGradient>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9b8ff" stop-opacity="0"/><stop offset=".5" stop-color="#e9ddff" stop-opacity=".16"/><stop offset="1" stop-color="#c9b8ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111624"/><stop offset="1" stop-color="#05070c"/></linearGradient>
+</defs>
+<rect width="1440" height="760" fill="url(#glow)"/>
+<path d="M560 -40 C900 160 1200 300 1500 620 L1380 700 C1120 400 820 220 470 20 Z" fill="url(#band)"/>
+<g id="stars"></g>
+<path d="M0 640 C180 600 300 630 460 596 C620 562 760 610 920 584 C1080 558 1220 600 1440 570 L1440 760 L0 760 Z" fill="url(#ridge)"/>
+<path d="M0 640 C180 600 300 630 460 596 C620 562 760 610 920 584 C1080 558 1220 600 1440 570" fill="none" stroke="#2a3245" stroke-width="1.5"/>
+<g transform="translate(1110 548)" fill="#05070c" stroke="#3a4358" stroke-width="1.5">
+<path d="M0 40 L-22 74 M0 40 L22 74 M0 40 L0 76"/>
+<rect x="-8" y="30" width="16" height="12" rx="2"/>
+<rect x="-14" y="-6" width="74" height="22" rx="4" transform="rotate(-38 0 6)"/>
+</g>
+<circle cx="1137" cy="497" r="2.2" fill="#f2c46d"/>
+</svg>
+<div class="wrap" style="position:relative;display:flex;flex-direction:column;flex:1;width:100%">
+<nav class="nav" aria-label="Main">
+<a class="logo" href="#top" id="top"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f2c46d" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 15c4-1 14-5 18-9"/></svg>Dark Sky Notes</a>
+<div class="links"><a href="#sky">Sky tonight</a><a href="#gallery">Gallery</a><a href="#gear">Gear</a><a href="#about">About</a><a class="cta" href="#about">Prints &amp; contact</a></div>
+</nav>
+<div class="hero-copy">
+<h1>Light that travelled a long way to get here.</h1>
+<p>Nebulae, galaxies and wide night skies, shot from my backyard and the darkest places I can drive to. Check tonight's sky for your own town below.</p>
+<a class="btn" href="#sky">Check tonight's sky</a>
+</div>
+</div>
+</header>
+
+<style>
+.sky-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
+.sky-head h2,.sec h2,.sec-head h2{font-size:clamp(32px,4vw,44px)}
+.sub{margin:8px 0 0;color:var(--dim)}
+.sub b{color:var(--ink);font-weight:500}
+.search{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.field{display:flex;align-items:center;gap:10px;flex:1 1 300px;max-width:520px;background:var(--panel);border:1px solid #2c3343;border-radius:999px;padding:0 20px;min-height:52px}
+.field input{flex:1;background:transparent;border:0;outline:none;color:var(--ink);font-size:16px;min-height:50px}
+.field:focus-within{border-color:var(--acc)}
+.status{font-size:14px;color:var(--faint);min-height:22px;margin:0 0 20px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2c3343;background:transparent;color:var(--ink);cursor:pointer;font-size:14px}
+.pill[aria-pressed=true]{background:var(--ink);color:#07090f;border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px}
+.verdict{display:flex;flex-direction:column;gap:12px}
+.label{font-size:13px;color:var(--faint);margin:0}
+.vrow{display:flex;align-items:center;gap:14px}
+.dot{width:16px;height:16px;border-radius:50%;flex:none}
+.vword{font:700 clamp(32px,4vw,44px) 'Space Grotesk',sans-serif}
+.moon{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:16px;margin-bottom:24px}
+.stat p{margin:0}.stat .v{font:500 26px 'Space Grotesk',sans-serif;white-space:nowrap;margin-top:4px}
+.bars{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-items:end}
+.bar{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--dim)}
+.bar .t{width:100%;height:96px;border-radius:8px;background:#151a25;display:flex;align-items:flex-end;overflow:hidden}
+.bar .f{width:100%;transition:height .5s ease}
+.bar .pct{font-size:11px;color:var(--faint)}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.bars{gap:3px}.bar .pct{display:none}}
+</style>
+<section id="sky" class="band"><div class="wrap">
+<div class="sky-head">
+<div><h2>Sky tonight</h2><p class="sub">Observing conditions for <b id="place">New York, New York</b></p></div>
+<div class="pills" id="nights" role="group" aria-label="Choose a night"></div>
+</div>
+<form class="search" id="form">
+<label class="field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8c92a0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">City or ZIP code</span><input id="q" type="search" placeholder="Enter a city or ZIP code" autocomplete="off"></label>
+<button class="btn" type="submit">Check my sky</button>
+<button class="btn ghost" type="button" id="geo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Use my location</button>
+</form>
+<p class="status" id="status" role="status" aria-live="polite">Loading forecast…</p>
+<div class="cards">
+<div class="card verdict">
+<p class="label" id="vlabel">Verdict for tonight</p>
+<div class="vrow"><span class="dot" id="vdot"></span><span class="vword" id="vword">—</span></div>
+<p style="margin:0;color:var(--dim)" id="vnote"></p>
+<div class="moon"><svg width="44" height="44" viewBox="0 0 44 44" role="img" aria-label="Moon phase" id="moonsvg"></svg><div><p style="margin:0;font-weight:500" id="mname"></p><p class="label" id="msub"></p></div></div>
+</div>
+<div class="card">
+<div class="stats" id="stats"></div>
+<p class="label" style="margin-bottom:12px">Cloud cover by hour, 7 pm to 4 am</p>
+<div class="bars" id="bars"></div>
+<p class="note">Forecast from Open-Meteo. Darkness starts roughly 90 minutes after sunset.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+figure{margin:0}
+.shot{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#0b0e16;border:1px solid var(--line)}
+.shot svg{width:100%;height:100%;display:block}
+figcaption{margin-top:12px}
+figcaption h3{font-size:20px;font-weight:500}
+figcaption p{margin:4px 0 0;font-size:14px;color:var(--faint)}
+</style>
+<section id="gallery" class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+<div class="sec-head"><div><h2>Gallery</h2><p class="note" style="margin-top:8px">Sample entries with stand-in artwork. Swap in your own photos and details.</p></div><div class="pills" id="filters" role="group" aria-label="Filter photos"></div></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.gear{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.gear div{border-top:2px solid #2c3343;padding-top:16px}
+.gear div:first-child{border-color:var(--acc)}
+.gear p{margin:0}.gear .v{font-size:18px;font-weight:500;margin-top:6px}
+.about{display:flex;flex-wrap:wrap;gap:36px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,48px)}
+.avatar{width:140px;height:140px;border-radius:50%;flex:none;background:#151a25;border:1px solid #2c3343;display:flex;align-items:center;justify-content:center}
+</style>
+<section id="gear" class="band" style="padding-top:0"><div class="wrap sec">
+<h2 style="margin-bottom:28px">Gear</h2>
+<div class="gear">
+<div><p class="label">Telescope</p><p class="v">80 mm apochromatic refractor</p></div>
+<div><p class="label">Camera</p><p class="v">Cooled color astro camera</p></div>
+<div><p class="label">Mount</p><p class="v">Computerized equatorial mount</p></div>
+<div><p class="label">Software</p><p class="v">Stacking and editing suite</p></div>
+</div>
+<p class="note">Placeholder gear. Replace with your exact models.</p>
+</div></section>
+
+<section id="about" class="band" style="padding-top:0"><div class="wrap">
+<div class="about">
+<div class="avatar"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#8c92a0" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+<div style="flex:1 1 380px">
+<h2 style="font-size:clamp(28px,3.4vw,36px);margin-bottom:12px">Clear skies, and welcome.</h2>
+<p style="margin:0 0 20px;color:var(--dim);max-width:640px">I started shooting the night sky as a hobby and never stopped. This site collects my favorite captures, the gear behind them, and a quick way to see whether tonight is worth setting up. Prints of most images are available. Just ask.</p>
+<a class="btn ghost" href="mailto:hello@example.com">hello@example.com</a>
+</div>
+</div>
+</div></section>
+
+<footer style="border-top:1px solid var(--line)"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:28px max(5vw,16px) 48px;font-size:14px;color:var(--faint)"><span>© 2026 Dark Sky Notes. All photos are my own.</span><a href="#top" style="color:var(--faint)">Back to top</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// stars
+let st='',seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+for(let i=0;i<170;i++){const x=rnd()*1440,y=rnd()*600,r=rnd()<.08?1.8:rnd()*1.1+.3;st+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#fff" opacity="${(.35+rnd()*.65).toFixed(2)}"/>`}
+document.getElementById('stars').innerHTML=st;
+
+// gallery
+const photos=[
+ {n:'Orion Nebula (M42)',c:'Nebulae',d:'Refractor · 3 h total',h:[20,330]},
+ {n:'Andromeda Galaxy (M31)',c:'Galaxies',d:'Refractor · 5 h total',h:[220,40]},
+ {n:'Milky Way core',c:'Night sky',d:'Wide-angle lens · 20 × 20 s',h:[260,30]},
+ {n:'Pleiades (M45)',c:'Nebulae',d:'Refractor · 2.5 h total',h:[210,200]},
+ {n:'Whirlpool Galaxy (M51)',c:'Galaxies',d:'Refractor · 6 h total',h:[200,280]},
+ {n:'Winter star trails',c:'Night sky',d:'Wide-angle lens · 90 min stack',h:[230,260]}];
+const art=(p,i)=>{let s='';seed=31+i*97;for(let k=0;k<60;k++)s+=`<circle cx="${(rnd()*400).toFixed(0)}" cy="${(rnd()*300).toFixed(0)}" r="${(rnd()*1.2+.2).toFixed(1)}" fill="#fff" opacity="${(.3+rnd()*.7).toFixed(2)}"/>`;
+ const [a,b]=p.h;const core=p.c==='Galaxies'?`<ellipse cx="200" cy="150" rx="150" ry="46" fill="url(#g${i})" transform="rotate(-24 200 150)"/><ellipse cx="200" cy="150" rx="26" ry="10" fill="#fff6e0" opacity=".9" transform="rotate(-24 200 150)"/>`
+ :p.c==='Nebulae'?`<circle cx="190" cy="150" r="130" fill="url(#g${i})"/><circle cx="230" cy="130" r="80" fill="url(#h${i})"/>`
+ :`<path d="M-20 260 C120 120 280 160 420 10" stroke="url(#g${i})" stroke-width="90" fill="none" stroke-linecap="round"/><path d="M0 300 L0 250 C80 236 160 262 240 244 C320 228 360 250 400 240 L400 300Z" fill="#05070c"/>`;
+ return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Stand-in artwork for ${esc(p.n)}"><defs><radialGradient id="g${i}"><stop offset="0" stop-color="hsl(${a} 70% 72%)" stop-opacity=".85"/><stop offset="1" stop-color="hsl(${a} 60% 30%)" stop-opacity="0"/></radialGradient><radialGradient id="h${i}"><stop offset="0" stop-color="hsl(${b} 80% 70%)" stop-opacity=".7"/><stop offset="1" stop-color="hsl(${b} 60% 30%)" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="#080b13"/>${s}${core}</svg>`};
+let filt='All';
+const drawFilters=()=>{$('filters').innerHTML=['All','Nebulae','Galaxies','Night sky'].map(f=>`<button class="pill" type="button" data-f="${f}" aria-pressed="${f===filt}">${f}</button>`).join('')};
+const drawGrid=()=>{$('grid').innerHTML=photos.map((p,i)=>[p,i]).filter(([p])=>filt==='All'||p.c===filt).map(([p,i])=>`<figure><div class="shot">${art(p,i)}</div><figcaption><h3>${esc(p.n)}</h3><p>${esc(p.c)} · ${esc(p.d)}</p></figcaption></figure>`).join('')};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;drawFilters();drawGrid()});
+drawFilters();drawGrid();
+
+// moon
+const moonAt=d=>{const syn=29.530588853,age=((d-Date.UTC(2000,0,6,18,14))/864e5%syn+syn)%syn,ill=(1-Math.cos(2*Math.PI*age/syn))/2;
+ const names=['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'];
+ return {age,ill,name:names[Math.floor((age/syn)*8+.5)%8]}};
+const moonSvg=m=>{const r=18,c=22,k=Math.cos(2*Math.PI*m.age/29.53)*r,waxing=m.age<14.765;
+ const sweep=waxing?1:0;return `<circle cx="${c}" cy="${c}" r="${r}" fill="#2c3343"/><path d="M${c} ${c-r} A${r} ${r} 0 0 ${sweep} ${c} ${c+r} A${Math.abs(k).toFixed(2)} ${r} 0 0 ${k>0?1-sweep:sweep} ${c} ${c-r}Z" fill="#ece9e2"/>`};
+
+// forecast
+let fc=null,night=0;
+const fmtT=s=>{const [h,m]=s.slice(11,16).split(':').map(Number);return `${(h%12)||12}:${String(m).padStart(2,'0')} ${h<12?'am':'pm'}`};
+const hourLbl=h=>`${(h%12)||12}${h<12?'a':'p'}`;
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const sample=()=>{const days=[0,1,2,3].map(i=>{const d=new Date();d.setDate(d.getDate()+i);return ymd(d)});
+ const shapes=[[70,55,40,22,12,8,6,10,18,25],[85,80,70,60,52,45,40,42,48,55],[95,92,90,94,88,90,85,88,92,90]];
+ const time=[],cloud=[],temp=[],hum=[],wind=[];
+ days.forEach((dy,di)=>{for(let h=0;h<24;h++){time.push(`${dy}T${String(h).padStart(2,'0')}:00`);
+  const s=shapes[Math.min(di,2)],nx=shapes[Math.min(di+1,2)];const v=h>=19?s[h-19]:h<=4?(di?shapes[Math.min(di-1,2)][h+5]:s[0]):40+di*15;
+  cloud.push(v);temp.push(44-di*3-(h>=19||h<=4?6:0));hum.push(62+di*9);wind.push(5+di*4)}});
+ return {sample:true,hourly:{time,cloud_cover:cloud,temperature_2m:temp,relative_humidity_2m:hum,wind_speed_10m:wind},daily:{time:days,sunset:days.map(d=>d+'T16:31')}}};
+
+const render=()=>{
+ const h=fc.hourly,idx=new Map(h.time.map((t,i)=>[t,i]));
+ const day=fc.daily.time[night],next=fc.daily.time[night+1]||day;
+ const hrs=[19,20,21,22,23,0,1,2,3,4].map(x=>({x,i:idx.get(`${x>=19?day:next}T${String(x).padStart(2,'0')}:00`)})).filter(o=>o.i!==undefined);
+ const pick=a=>hrs.map(o=>a[o.i]);const avg=a=>a.reduce((s,v)=>s+v,0)/(a.length||1);
+ const cc=pick(h.cloud_cover),core=cc.slice(2,8),c=avg(core),hum=avg(pick(h.relative_humidity_2m));
+ const v=c<25&&hum<92?['Good','var(--good)','Mostly clear through the darkest hours. A good night for deep-sky targets.']:c<55?['Fair','var(--fair)','Some cloud passing through. Fine for the moon, planets and bright targets.']:['Poor','var(--poor)','Mostly cloudy. A good night to process data instead.'];
+ const dn=new Date(day+'T12:00');const nm=night===0?'tonight':dn.toLocaleDateString('en-US',{weekday:'long'});
+ $('vlabel').textContent='Verdict for '+nm;$('vword').textContent=v[0];$('vdot').style.background=v[1];$('vnote').textContent=v[2];
+ const m=moonAt(new Date(day+'T23:00'));$('moonsvg').innerHTML=moonSvg(m);$('mname').textContent=m.name;$('msub').textContent=Math.round(m.ill*100)+'% lit'+(m.ill>.6?' · washes out faint targets':'');
+ const ss=fc.daily.sunset[night];const temps=pick(h.temperature_2m);
+ const stats=[['Cloud cover',Math.round(c)+'%'],['Humidity',Math.round(hum)+'%'],['Low temp',Math.round(Math.min(...temps))+'°F'],['Wind',Math.round(avg(pick(h.wind_speed_10m)))+' mph'],['Sunset',ss?fmtT(ss):'—']];
+ $('stats').innerHTML=stats.map(([l,x])=>`<div class="stat"><p class="label">${l}</p><p class="v">${esc(x)}</p></div>`).join('');
+ $('bars').innerHTML=hrs.map((o,k)=>`<div class="bar"><div class="t"><div class="f" style="height:${cc[k]}%;background:${cc[k]<30?'var(--acc)':'#4a5266'}"></div></div><span>${hourLbl(o.x)}</span><span class="pct">${Math.round(cc[k])}%</span></div>`).join('');
+ $('nights').innerHTML=fc.daily.time.slice(0,3).map((d,i)=>`<button class="pill" type="button" data-n="${i}" aria-pressed="${i===night}">${i===0?'Tonight':i===1?'Tomorrow':new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'long'})}</button>`).join('');
+};
+$('nights').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;night=+b.dataset.n;render()});
+
+const SAMPLE_MSG='Showing sample conditions. Live forecasts load once this page is on its own web address.';
+const forecast=async(lat,lon,label)=>{
+ const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=cloud_cover,temperature_2m,relative_humidity_2m,wind_speed_10m&daily=sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=4`;
+ const r=await fetch(u);if(!r.ok)throw new Error('forecast');fc=await r.json();night=0;
+ $('place').textContent=label;$('status').textContent='Live forecast · updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});render();
+ try{localStorage.setItem('dsn-place',JSON.stringify({lat,lon,label}))}catch(e){}};
+const useSample=(label,msg)=>{fc=sample();night=0;if(label)$('place').textContent=label;$('status').textContent=msg||SAMPLE_MSG;render()};
+const search=async q=>{
+ $('status').textContent='Looking up '+q+'…';
+ try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name='+encodeURIComponent(q));
+  const j=await r.json();const p=j.results&&j.results[0];
+  if(!p){$('status').textContent='No place found for "'+q+'". Try a nearby city.';return}
+  await forecast(p.latitude,p.longitude,[p.name,p.admin1||p.country].filter(Boolean).join(', '))}
+ catch(e){useSample(q)}};
+$('form').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(q)search(q)});
+$('geo').addEventListener('click',()=>{
+ if(!navigator.geolocation){$('status').textContent='Location is not available in this browser. Type a city instead.';return}
+ $('status').textContent='Asking for your location…';
+ navigator.geolocation.getCurrentPosition(p=>forecast(p.coords.latitude.toFixed(3),p.coords.longitude.toFixed(3),'your location').catch(()=>useSample('your location')),
+  ()=>{$('status').textContent='Location was not shared. Type a city or ZIP code instead.'},{timeout:8000})});
+
+let saved=null;try{saved=JSON.parse(localStorage.getItem('dsn-place')||'null')}catch(e){}
+const start=saved||{lat:40.71,lon:-74.01,label:'New York, New York'};
+forecast(start.lat,start.lon,start.label).catch(()=>useSample(start.label));
+}
+</script>
+</body>
+</html>
