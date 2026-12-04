@@ -161,21 +161,82 @@ figcaption p{margin:4px 0 0;font-size:14px;color:var(--faint)}
 </div></section>
 
 <style>
-.gear{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
-.gear div{border-top:2px solid #2c3343;padding-top:16px}
-.gear div:first-child{border-color:var(--acc)}
-.gear p{margin:0}.gear .v{font-size:18px;font-weight:500;margin-top:6px}
+.gear{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 32px}
+.gear section{border-top:2px solid #2c3343;padding-top:16px}
+.gear section.main{border-color:var(--acc)}
+.gear h3{font:500 13px Inter,sans-serif;color:var(--faint);margin:0 0 10px}
+.gear ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.gear li b{display:block;font-size:17px;font-weight:500;line-height:1.35}
+.gear li span{font-size:14px;color:var(--faint)}
+.gear .soft{grid-column:1/-1}
+.sw-intro{margin:0 0 20px;color:var(--dim);max-width:640px}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.sw-label{margin:0 0 10px;font-size:13px;color:var(--acc)}
+.step{display:grid;gap:10px;align-content:start}
+.step>a{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:border-color .2s}
+.step>a:hover,.step>a:focus-visible{border-color:var(--acc)}
+.step b{display:block;font-size:17px;font-weight:500}
+.step span{display:block;font-size:14px;color:var(--dim);margin-top:2px}
+.step .by{color:var(--ink);font-size:13px;margin-top:6px}
+.credit{margin:0;font-size:13px;color:var(--faint);line-height:1.5}
+.credit a{color:var(--acc);display:inline}
+.step i.paid{color:var(--acc);border-color:#5a4a2a}
+.step i{display:inline-block;margin-top:8px;font-style:normal;font-size:12px;color:var(--good);border:1px solid #2c4a35;border-radius:999px;padding:1px 10px}
 .about{display:flex;flex-wrap:wrap;gap:36px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,48px)}
 .avatar{width:140px;height:140px;border-radius:50%;flex:none;background:#151a25;border:1px solid #2c3343;display:flex;align-items:center;justify-content:center}
 </style>
 <section id="gear" class="band" style="padding-top:0"><div class="wrap sec">
 <h2 style="margin-bottom:28px">Gear</h2>
 <div class="gear">
-<div><p class="label">Telescope</p><p class="v">SVBONY SV503 ED refractor</p></div>
-<div><p class="label">Camera</p><p class="v">ZWO ASI585MC</p></div>
-<div><p class="label">Mount</p><p class="v">Explore Scientific iEXOS-100</p></div>
-<div><p class="label">Smart telescope</p><p class="v">DWARF, duo-band filter</p></div>
-<div><p class="label">Software</p><p class="v">N.I.N.A., SharpCap, Siril, GraXpert, StarNet</p></div>
+<section class="main"><h3>Telescopes</h3><ul>
+<li><b>SVBONY SV503 102ED</b><span>102 mm apochromat · deep-sky imaging</span></li>
+<li><b>SVBONY SV503 70ED (×2)</b><span>70 mm apochromats · wide fields</span></li>
+<li><b>SVBONY MK90 Maksutov-Cassegrain</b><span>90 mm, f/13.9 · Moon and planets</span></li>
+<li><b>DWARF mini smart telescope</b><span>Grab-and-go deep sky, duo-band filter</span></li>
+</ul></section>
+<section><h3>Imaging cameras</h3><ul>
+<li><b>ZWO ASI585MC Pro</b><span>Main deep-sky camera, cooled</span></li>
+<li><b>ZWO ASI224MC</b><span>Planetary</span></li>
+<li><b>SVBONY SV205 and SV105</b><span>Moon and planets</span></li>
+<li><b>SVBONY SC001</b><span>Wi-Fi live view to a phone or tablet</span></li>
+</ul></section>
+<section><h3>Mount and control</h3><ul>
+<li><b>Explore Scientific iEXOS-100</b><span>Equatorial mount</span></li>
+<li><b>ZWO ASIAIR mini</b><span>Runs the rig from a phone or tablet</span></li>
+</ul></section>
+<section><h3>Guiding</h3><ul>
+<li><b>SVBONY SV106 50 mm guide scope</b></li>
+<li><b>SVBONY SV165 30 mm mini guide scope</b></li>
+<li><b>ZWO ASI120MM</b><span>Mono guide camera</span></li>
+<li><b>SVBONY SV905C</b><span>Guide camera</span></li>
+</ul></section>
+<section><h3>Filters and accessories</h3><ul>
+<li><b>UV/IR cut filters</b></li>
+<li><b>SVBONY dew heater bands</b></li>
+</ul></section>
+<section class="soft"><h3>Software I use, and where to get it</h3>
+<p class="sw-intro">Every program here is free; anything paid would be marked as a paid app. If you are starting out, these are the same tools behind every photo on this page.</p>
+<div class="sw">
+<div class="step"><p class="sw-label">1 · Capture</p>
+<a href="https://nighttime-imaging.eu/" rel="noopener"><b>N.I.N.A.</b><span>Runs the whole imaging night: framing, focus, sequences</span><i>Free</i></a>
+<a href="https://www.sharpcap.co.uk/" rel="noopener"><b>SharpCap</b><span>Camera capture, great for the Moon and planets</span><i>Free</i></a>
+</div>
+<div class="step"><p class="sw-label">2 · Guide</p>
+<a href="https://openphdguiding.org/" rel="noopener"><b>PHD2</b><span>Keeps the mount locked on a guide star</span><i>Free</i></a>
+</div>
+<div class="step"><p class="sw-label">3 · Stack</p>
+<a href="https://siril.org/" rel="noopener"><b>Siril</b><span>Stacks and processes deep-sky images</span><i>Free</i></a>
+<a href="https://github.com/deepskystacker/DSS/releases" rel="noopener"><b>DeepSkyStacker</b><span>Simple deep-sky stacking</span><i>Free</i></a>
+<a href="https://www.astronomie.be/registax/" rel="noopener"><b>RegiStax</b><span>Stacks and sharpens Moon and planet videos</span><i>Free</i></a>
+</div>
+<div class="step"><p class="sw-label">4 · Process</p>
+<a href="https://astrowizard.lukomatico.com/" rel="noopener"><b>AstroWizard</b><span>Turns a stacked image into a finished astrophoto in nine guided steps</span><span class="by">Created by Luke Newbould (Lukomatico)</span><i>Free</i></a>
+<p class="credit">AstroWizard is Luke Newbould's work, not mine. If it helps you, support him on <a href="https://patreon.com/lukomatico" rel="noopener">Patreon</a> or <a href="https://youtube.com/@lukomatico" rel="noopener">YouTube</a>.</p>
+<a href="https://www.graxpert.com/" rel="noopener"><b>GraXpert</b><span>Removes light-pollution gradients and noise</span><i>Free</i></a>
+<a href="https://www.starnetastro.com/" rel="noopener"><b>StarNet</b><span>Removes stars so the nebula can be worked on</span><i>Free</i></a>
+</div>
+</div>
+</section>
 </div>
 </div></section>
 
