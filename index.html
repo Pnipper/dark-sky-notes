@@ -203,19 +203,31 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 // hero photo rotation. Add your photos to images/hero/ and list them here.
 // Only files that actually load are shown; with none, the drawn night sky stays.
 const heroPhotos=[
- {src:'images/hero/hero-1.jpg',name:'Orion Nebula (M42)'},
- {src:'images/hero/hero-2.jpg',name:'Andromeda Galaxy (M31)'},
- {src:'images/hero/hero-3.jpg',name:'Cygnus Wall, North America Nebula (NGC 7000)'},
- {src:'images/hero/hero-4.jpg',name:'Trifid Nebula (M20)'}];
+ {src:'images/hero/m42.jpg',name:'Orion Nebula (M42)'},
+ {src:'images/hero/m31.jpg',name:'Andromeda Galaxy (M31)'},
+ {src:'images/hero/ngc7000.jpg',name:'Cygnus Wall, North America Nebula (NGC 7000)'},
+ {src:'images/hero/m20.jpg',name:'Trifid Nebula (M20)'},
+ {src:'images/hero/m27.jpg',name:'Dumbbell Nebula (M27)'},
+ {src:'images/hero/ngc772.jpg',name:'Fiddlehead Galaxy (NGC 772)'},
+ {src:'images/hero/ngc7331.jpg',name:'NGC 7331'},
+ {src:'images/hero/m51.jpg',name:'Whirlpool Galaxy (M51)'},
+ {src:'images/hero/m16.jpg',name:'Eagle Nebula (M16)'},
+ {src:'images/hero/m33.jpg',name:'Triangulum Galaxy (M33)'},
+ {src:'images/hero/moon.jpg',name:'The Moon'},
+ {src:'images/hero/ngc281.jpg',name:'Pacman Nebula (NGC 281)'},
+ {src:'images/hero/m17.jpg',name:'Omega Nebula (M17)'}];
 const SLIDE_SECONDS=9;
+// Loads one photo at a time, just before it is shown, so a long list stays fast.
 {const box=$('slides'),cap=$('cap'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- Promise.all(heroPhotos.map(p=>new Promise(ok=>{const im=new Image();im.onload=()=>ok(p);im.onerror=()=>ok(null);im.src=p.src}))).then(list=>{
-  const good=list.filter(Boolean);if(!good.length)return;
-  box.innerHTML=good.map(p=>`<div style="background-image:url('${encodeURI(p.src)}')"></div>`).join('');box.classList.add('has');
-  const els=[...box.children];let i=0;
-  const show=k=>{els.forEach((e,j)=>e.classList.toggle('on',j===k));cap.textContent=good[k].name};
-  show(0);if(still||good.length<2)return;
-  setInterval(()=>{if(document.hidden)return;i=(i+1)%good.length;show(i)},SLIDE_SECONDS*1000)})}
+ const load=p=>new Promise(ok=>{const im=new Image();im.onload=()=>ok(true);im.onerror=()=>ok(false);im.src=p.src});
+ const good=[];let i=-1;
+ const add=p=>{const d=document.createElement('div');d.style.backgroundImage=`url('${encodeURI(p.src)}')`;box.appendChild(d);good.push(p)};
+ const show=k=>{[...box.children].forEach((e,j)=>e.classList.toggle('on',j===k));cap.textContent=good[k].name;i=k};
+ let next=0;
+ const fetchNext=async()=>{while(next<heroPhotos.length){const p=heroPhotos[next++];if(await load(p)){add(p);return true}}return false};
+ (async()=>{if(!(await fetchNext()))return;box.classList.add('has');show(0);if(still)return;
+  let more=await fetchNext();
+  setInterval(async()=>{if(document.hidden||good.length<2)return;show((i+1)%good.length);if(more)more=await fetchNext()},SLIDE_SECONDS*1000)})()}
 
 // stars
 let st='',seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -224,17 +236,13 @@ document.getElementById('stars').innerHTML=st;
 
 // gallery
 const photos=[
- {n:'Orion Nebula (M42)',c:'Nebulae',d:'Refractor · 33 × 30 s',src:'images/gallery/m42.jpg',h:[20,330]},
- {n:'Andromeda Galaxy (M31)',c:'Galaxies',d:'Refractor · 18 × 300 s',src:'images/gallery/m31.jpg',h:[220,40]},
- {n:'Cygnus Wall (NGC 7000)',c:'Nebulae',d:'Refractor · 20 × 300 s',src:'images/gallery/ngc7000.jpg',h:[0,20]},
- {n:'Trifid Nebula (M20)',c:'Nebulae',d:'Refractor · 23 × 300 s',src:'images/gallery/m20.jpg',h:[10,200]},
- {n:'Dumbbell Nebula (M27)',c:'Nebulae',d:'Refractor · 8 × 300 s',src:'images/gallery/m27.jpg',h:[200,20]},
- {n:'Fiddlehead Galaxy (NGC 772)',c:'Galaxies',d:'Refractor · 79 × 120 s',src:'images/gallery/ngc772.jpg',h:[40,220]},
- {n:'North America & Pelican Nebulae',c:'Nebulae',d:'DWARF smart telescope · duo-band · 560 frames',src:'images/gallery/pelican.jpg',h:[0,20]},
- {n:'Eagle Nebula (M16)',c:'Nebulae',d:'DWARF smart telescope · duo-band · 361 frames',src:'images/gallery/m16.jpg',h:[10,30]},
- {n:'Omega Nebula (M17)',c:'Nebulae',d:'DWARF smart telescope · duo-band · 214 frames',src:'images/gallery/m17.jpg',h:[350,20]},
+ {n:'North America Nebula, dark lane (LDN 935)',c:'Nebulae',d:'DWARF smart telescope · 376 frames',src:'images/gallery/ldn935.jpg',h:[0,20]},
+ {n:'Eagle Nebula (M16)',c:'Nebulae',d:'DWARF smart telescope · 163 frames',src:'images/gallery/m16.jpg',h:[10,30]},
+ {n:'Triangulum Galaxy (M33)',c:'Galaxies',d:'DWARF smart telescope · 224 frames',src:'images/gallery/m33.jpg',h:[220,40]},
+ {n:'The Moon',c:'Moon',d:'DWARF smart telescope · 127 frames',src:'images/gallery/moon.jpg',h:[40,40]},
+ {n:'Andromeda Galaxy (M31)',c:'Galaxies',d:'DWARF smart telescope · 689 frames',src:'images/gallery/m31-dwarf.jpg',h:[220,40]},
  {n:'Pacman Nebula (NGC 281)',c:'Nebulae',d:'DWARF smart telescope · duo-band · 144 frames',src:'images/gallery/ngc281.jpg',h:[0,30]},
- {n:'The Moon',c:'Moon',d:'DWARF smart telescope · 31 frames',src:'images/gallery/moon.jpg',h:[40,40]}];
+ {n:'Omega Nebula (M17)',c:'Nebulae',d:'DWARF smart telescope · duo-band · 214 frames',src:'images/gallery/m17.jpg',h:[350,20]}];
 const art=(p,i)=>{let s='';seed=31+i*97;for(let k=0;k<60;k++)s+=`<circle cx="${(rnd()*400).toFixed(0)}" cy="${(rnd()*300).toFixed(0)}" r="${(rnd()*1.2+.2).toFixed(1)}" fill="#fff" opacity="${(.3+rnd()*.7).toFixed(2)}"/>`;
  const [a,b]=p.h;const core=p.c==='Galaxies'?`<ellipse cx="200" cy="150" rx="150" ry="46" fill="url(#g${i})" transform="rotate(-24 200 150)"/><ellipse cx="200" cy="150" rx="26" ry="10" fill="#fff6e0" opacity=".9" transform="rotate(-24 200 150)"/>`
  :p.c==='Nebulae'?`<circle cx="190" cy="150" r="130" fill="url(#g${i})"/><circle cx="230" cy="130" r="80" fill="url(#h${i})"/>`
