@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dark Sky Notes</title>
+<title>Photon Pounder · Astrophotography from Greenville, SC</title>
+<meta name="description" content="Photon Pounder: nebulae and galaxies shot from Upstate South Carolina, plus a live clear-sky forecast for your own town.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -73,12 +74,12 @@ html{scroll-padding-top:24px;scroll-behavior:smooth}
 <p class="cap" id="cap"></p>
 <div class="wrap" style="position:relative;display:flex;flex-direction:column;flex:1;width:100%">
 <nav class="nav" aria-label="Main">
-<a class="logo" href="#top" id="top"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f2c46d" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 15c4-1 14-5 18-9"/></svg>Dark Sky Notes</a>
-<div class="links"><a href="#sky">Sky tonight</a><a href="#gallery">Gallery</a><a href="#gear">Gear</a><a href="#about">About</a><a class="cta" href="#about">Prints &amp; contact</a></div>
+<a class="logo" href="#top" id="top"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f2c46d" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 15c4-1 14-5 18-9"/></svg>Photon Pounder</a>
+<div class="links"><a href="#sky">Sky tonight</a><a href="#gallery">Gallery</a><a href="#gear">Gear</a><a href="#about">About</a><a class="cta" href="#about">Contact</a></div>
 </nav>
 <div class="hero-copy">
 <h1>Light that travelled a long way to get here.</h1>
-<p>Nebulae, galaxies and wide night skies, shot from my backyard and the darkest places I can drive to. Check tonight's sky for your own town below.</p>
+<p>Nebulae, galaxies and the Moon, shot from Greenville, South Carolina and the darkest places in the Upstate I can drive to. Check tonight's sky for your own town below.</p>
 <a class="btn" href="#sky">Check tonight's sky</a>
 </div>
 </div>
@@ -117,7 +118,7 @@ html{scroll-padding-top:24px;scroll-behavior:smooth}
 </style>
 <section id="sky" class="band"><div class="wrap">
 <div class="sky-head">
-<div><h2>Sky tonight</h2><p class="sub">Observing conditions for <b id="place">New York, New York</b></p></div>
+<div><h2>Sky tonight</h2><p class="sub">Observing conditions for <b id="place">Greenville, South Carolina</b></p></div>
 <div class="pills" id="nights" role="group" aria-label="Choose a night"></div>
 </div>
 <form class="search" id="form">
@@ -147,13 +148,15 @@ html{scroll-padding-top:24px;scroll-behavior:smooth}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
 figure{margin:0}
 .shot{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#0b0e16;border:1px solid var(--line)}
-.shot svg{width:100%;height:100%;display:block}
+.shot svg,.shot img{width:100%;height:100%;display:block}
+.shot img{object-fit:cover}
+.shot a{display:block;height:100%}
 figcaption{margin-top:12px}
 figcaption h3{font-size:20px;font-weight:500}
 figcaption p{margin:4px 0 0;font-size:14px;color:var(--faint)}
 </style>
 <section id="gallery" class="band" style="border-top:1px solid var(--line)"><div class="wrap">
-<div class="sec-head"><div><h2>Gallery</h2><p class="note" style="margin-top:8px">Sample entries with stand-in artwork. Swap in your own photos and details.</p></div><div class="pills" id="filters" role="group" aria-label="Filter photos"></div></div>
+<div class="sec-head"><div><h2>Gallery</h2><p class="note" style="margin-top:8px">All captured and processed by me. Click a photo to see it larger.</p></div><div class="pills" id="filters" role="group" aria-label="Filter photos"></div></div>
 <div class="grid" id="grid"></div>
 </div></section>
 
@@ -168,12 +171,12 @@ figcaption p{margin:4px 0 0;font-size:14px;color:var(--faint)}
 <section id="gear" class="band" style="padding-top:0"><div class="wrap sec">
 <h2 style="margin-bottom:28px">Gear</h2>
 <div class="gear">
-<div><p class="label">Telescope</p><p class="v">80 mm apochromatic refractor</p></div>
-<div><p class="label">Camera</p><p class="v">Cooled color astro camera</p></div>
-<div><p class="label">Mount</p><p class="v">Computerized equatorial mount</p></div>
-<div><p class="label">Software</p><p class="v">Stacking and editing suite</p></div>
+<div><p class="label">Telescope</p><p class="v">SVBONY SV503 ED refractor</p></div>
+<div><p class="label">Camera</p><p class="v">ZWO ASI585MC</p></div>
+<div><p class="label">Mount</p><p class="v">Explore Scientific iEXOS-100</p></div>
+<div><p class="label">Smart telescope</p><p class="v">DWARF, duo-band filter</p></div>
+<div><p class="label">Software</p><p class="v">N.I.N.A., SharpCap, Siril, GraXpert, StarNet</p></div>
 </div>
-<p class="note">Placeholder gear. Replace with your exact models.</p>
 </div></section>
 
 <section id="about" class="band" style="padding-top:0"><div class="wrap">
@@ -181,13 +184,16 @@ figcaption p{margin:4px 0 0;font-size:14px;color:var(--faint)}
 <div class="avatar"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#8c92a0" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
 <div style="flex:1 1 380px">
 <h2 style="font-size:clamp(28px,3.4vw,36px);margin-bottom:12px">Clear skies, and welcome.</h2>
-<p style="margin:0 0 20px;color:var(--dim);max-width:640px">I started shooting the night sky as a hobby and never stopped. This site collects my favorite captures, the gear behind them, and a quick way to see whether tonight is worth setting up. Prints of most images are available. Just ask.</p>
-<a class="btn ghost" href="mailto:hello@example.com">hello@example.com</a>
+<p style="margin:0 0 20px;color:var(--dim);max-width:640px">I started shooting the night sky as a hobby and never stopped. This site collects my favorite captures, the gear behind them, and a quick way to see whether tonight is worth setting up. Most nights I'm shooting from Greenville, South Carolina. Want a print or have a question? Message me on X or TikTok.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a class="btn ghost" href="https://x.com/TCryptopouner4" rel="noopener">X · @TCryptopouner4</a>
+<a class="btn ghost" href="https://www.tiktok.com/@nipperdeepsky" rel="noopener">TikTok · @nipperdeepsky</a>
+</div>
 </div>
 </div>
 </div></section>
 
-<footer style="border-top:1px solid var(--line)"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:28px max(5vw,16px) 48px;font-size:14px;color:var(--faint)"><span>© 2026 Dark Sky Notes. All photos are my own.</span><a href="#top" style="color:var(--faint)">Back to top</a></div></footer>
+<footer style="border-top:1px solid var(--line)"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:28px max(5vw,16px) 48px;font-size:14px;color:var(--faint)"><span>© 2026 Photon Pounder. All photos are my own.</span><a href="#top" style="color:var(--faint)">Back to top</a></div></footer>
 
 <script>
 {
@@ -199,8 +205,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const heroPhotos=[
  {src:'images/hero/hero-1.jpg',name:'Orion Nebula (M42)'},
  {src:'images/hero/hero-2.jpg',name:'Andromeda Galaxy (M31)'},
- {src:'images/hero/hero-3.jpg',name:'Milky Way core'},
- {src:'images/hero/hero-4.jpg',name:'Pleiades (M45)'}];
+ {src:'images/hero/hero-3.jpg',name:'Cygnus Wall, North America Nebula (NGC 7000)'},
+ {src:'images/hero/hero-4.jpg',name:'Trifid Nebula (M20)'}];
 const SLIDE_SECONDS=9;
 {const box=$('slides'),cap=$('cap'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  Promise.all(heroPhotos.map(p=>new Promise(ok=>{const im=new Image();im.onload=()=>ok(p);im.onerror=()=>ok(null);im.src=p.src}))).then(list=>{
@@ -218,20 +224,25 @@ document.getElementById('stars').innerHTML=st;
 
 // gallery
 const photos=[
- {n:'Orion Nebula (M42)',c:'Nebulae',d:'Refractor · 3 h total',h:[20,330]},
- {n:'Andromeda Galaxy (M31)',c:'Galaxies',d:'Refractor · 5 h total',h:[220,40]},
- {n:'Milky Way core',c:'Night sky',d:'Wide-angle lens · 20 × 20 s',h:[260,30]},
- {n:'Pleiades (M45)',c:'Nebulae',d:'Refractor · 2.5 h total',h:[210,200]},
- {n:'Whirlpool Galaxy (M51)',c:'Galaxies',d:'Refractor · 6 h total',h:[200,280]},
- {n:'Winter star trails',c:'Night sky',d:'Wide-angle lens · 90 min stack',h:[230,260]}];
+ {n:'Orion Nebula (M42)',c:'Nebulae',d:'Refractor · 33 × 30 s',src:'images/gallery/m42.jpg',h:[20,330]},
+ {n:'Andromeda Galaxy (M31)',c:'Galaxies',d:'Refractor · 18 × 300 s',src:'images/gallery/m31.jpg',h:[220,40]},
+ {n:'Cygnus Wall (NGC 7000)',c:'Nebulae',d:'Refractor · 20 × 300 s',src:'images/gallery/ngc7000.jpg',h:[0,20]},
+ {n:'Trifid Nebula (M20)',c:'Nebulae',d:'Refractor · 23 × 300 s',src:'images/gallery/m20.jpg',h:[10,200]},
+ {n:'Dumbbell Nebula (M27)',c:'Nebulae',d:'Refractor · 8 × 300 s',src:'images/gallery/m27.jpg',h:[200,20]},
+ {n:'Fiddlehead Galaxy (NGC 772)',c:'Galaxies',d:'Refractor · 79 × 120 s',src:'images/gallery/ngc772.jpg',h:[40,220]},
+ {n:'North America & Pelican Nebulae',c:'Nebulae',d:'DWARF smart telescope · duo-band · 560 frames',src:'images/gallery/pelican.jpg',h:[0,20]},
+ {n:'Eagle Nebula (M16)',c:'Nebulae',d:'DWARF smart telescope · duo-band · 361 frames',src:'images/gallery/m16.jpg',h:[10,30]},
+ {n:'Omega Nebula (M17)',c:'Nebulae',d:'DWARF smart telescope · duo-band · 214 frames',src:'images/gallery/m17.jpg',h:[350,20]},
+ {n:'Pacman Nebula (NGC 281)',c:'Nebulae',d:'DWARF smart telescope · duo-band · 144 frames',src:'images/gallery/ngc281.jpg',h:[0,30]},
+ {n:'The Moon',c:'Moon',d:'DWARF smart telescope · 31 frames',src:'images/gallery/moon.jpg',h:[40,40]}];
 const art=(p,i)=>{let s='';seed=31+i*97;for(let k=0;k<60;k++)s+=`<circle cx="${(rnd()*400).toFixed(0)}" cy="${(rnd()*300).toFixed(0)}" r="${(rnd()*1.2+.2).toFixed(1)}" fill="#fff" opacity="${(.3+rnd()*.7).toFixed(2)}"/>`;
  const [a,b]=p.h;const core=p.c==='Galaxies'?`<ellipse cx="200" cy="150" rx="150" ry="46" fill="url(#g${i})" transform="rotate(-24 200 150)"/><ellipse cx="200" cy="150" rx="26" ry="10" fill="#fff6e0" opacity=".9" transform="rotate(-24 200 150)"/>`
  :p.c==='Nebulae'?`<circle cx="190" cy="150" r="130" fill="url(#g${i})"/><circle cx="230" cy="130" r="80" fill="url(#h${i})"/>`
  :`<path d="M-20 260 C120 120 280 160 420 10" stroke="url(#g${i})" stroke-width="90" fill="none" stroke-linecap="round"/><path d="M0 300 L0 250 C80 236 160 262 240 244 C320 228 360 250 400 240 L400 300Z" fill="#05070c"/>`;
  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Stand-in artwork for ${esc(p.n)}"><defs><radialGradient id="g${i}"><stop offset="0" stop-color="hsl(${a} 70% 72%)" stop-opacity=".85"/><stop offset="1" stop-color="hsl(${a} 60% 30%)" stop-opacity="0"/></radialGradient><radialGradient id="h${i}"><stop offset="0" stop-color="hsl(${b} 80% 70%)" stop-opacity=".7"/><stop offset="1" stop-color="hsl(${b} 60% 30%)" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="#080b13"/>${s}${core}</svg>`};
 let filt='All';
-const drawFilters=()=>{$('filters').innerHTML=['All','Nebulae','Galaxies','Night sky'].map(f=>`<button class="pill" type="button" data-f="${f}" aria-pressed="${f===filt}">${f}</button>`).join('')};
-const drawGrid=()=>{$('grid').innerHTML=photos.map((p,i)=>[p,i]).filter(([p])=>filt==='All'||p.c===filt).map(([p,i])=>`<figure><div class="shot">${art(p,i)}</div><figcaption><h3>${esc(p.n)}</h3><p>${esc(p.c)} · ${esc(p.d)}</p></figcaption></figure>`).join('')};
+const drawFilters=()=>{$('filters').innerHTML=['All','Nebulae','Galaxies','Moon'].map(f=>`<button class="pill" type="button" data-f="${f}" aria-pressed="${f===filt}">${f}</button>`).join('')};
+const drawGrid=()=>{$('grid').innerHTML=photos.map((p,i)=>[p,i]).filter(([p])=>filt==='All'||p.c===filt).map(([p,i])=>`<figure><div class="shot">${p.src?`<a href="${encodeURI(p.src)}" target="_blank" rel="noopener"><img src="${encodeURI(p.src)}" alt="${esc(p.n)}" loading="lazy" decoding="async"></a>`:art(p,i)}</div><figcaption><h3>${esc(p.n)}</h3><p>${esc(p.c)} · ${esc(p.d)}</p></figcaption></figure>`).join('')};
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;drawFilters();drawGrid()});
 drawFilters();drawGrid();
 
@@ -295,7 +306,7 @@ $('geo').addEventListener('click',()=>{
   ()=>{$('status').textContent='Location was not shared. Type a city or ZIP code instead.'},{timeout:8000})});
 
 let saved=null;try{saved=JSON.parse(localStorage.getItem('dsn-place')||'null')}catch(e){}
-const start=saved||{lat:40.71,lon:-74.01,label:'New York, New York'};
+const start=saved||{lat:34.85,lon:-82.40,label:'Greenville, South Carolina'};
 forecast(start.lat,start.lon,start.label).catch(()=>useSample(start.label));
 }
 </script>
