@@ -169,8 +169,15 @@ figcaption p{margin:4px 0 0;font-size:14px;color:var(--faint)}
 .gear li b{display:block;font-size:17px;font-weight:500;line-height:1.35}
 .gear li span{font-size:14px;color:var(--faint)}
 .gear .soft{grid-column:1/-1}
-.gear .soft ul{display:flex;flex-wrap:wrap;gap:8px}
-.gear .soft li{border:1px solid #2c3343;border-radius:999px;padding:6px 14px;font-size:15px}
+.sw-intro{margin:0 0 20px;color:var(--dim);max-width:640px}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.sw-label{margin:0 0 10px;font-size:13px;color:var(--acc)}
+.step{display:grid;gap:10px;align-content:start}
+.step a{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:border-color .2s}
+.step a:hover,.step a:focus-visible{border-color:var(--acc)}
+.step b{display:block;font-size:17px;font-weight:500}
+.step span{display:block;font-size:14px;color:var(--dim);margin-top:2px}
+.step i{display:inline-block;margin-top:8px;font-style:normal;font-size:12px;color:var(--good);border:1px solid #2c4a35;border-radius:999px;padding:1px 10px}
 .about{display:flex;flex-wrap:wrap;gap:36px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,48px)}
 .avatar{width:140px;height:140px;border-radius:50%;flex:none;background:#151a25;border:1px solid #2c3343;display:flex;align-items:center;justify-content:center}
 </style>
@@ -202,9 +209,28 @@ figcaption p{margin:4px 0 0;font-size:14px;color:var(--faint)}
 <li><b>UV/IR cut filters</b></li>
 <li><b>SVBONY dew heater bands</b></li>
 </ul></section>
-<section class="soft"><h3>Software</h3><ul>
-<li>N.I.N.A.</li><li>SharpCap</li><li>PHD2</li><li>Siril</li><li>GraXpert</li><li>StarNet</li><li>DeepSkyStacker</li><li>RegiStax</li>
-</ul></section>
+<section class="soft"><h3>Software I use, and where to get it</h3>
+<p class="sw-intro">Almost everything I use is free. If you are starting out, these are the same tools behind every photo on this page.</p>
+<div class="sw">
+<div class="step"><p class="sw-label">1 · Capture</p>
+<a href="https://nighttime-imaging.eu/" rel="noopener"><b>N.I.N.A.</b><span>Runs the whole imaging night: framing, focus, sequences</span><i>Free</i></a>
+<a href="https://www.sharpcap.co.uk/" rel="noopener"><b>SharpCap</b><span>Camera capture, great for the Moon and planets</span><i>Free · Pro upgrade</i></a>
+</div>
+<div class="step"><p class="sw-label">2 · Guide</p>
+<a href="https://openphdguiding.org/" rel="noopener"><b>PHD2</b><span>Keeps the mount locked on a guide star</span><i>Free</i></a>
+</div>
+<div class="step"><p class="sw-label">3 · Stack</p>
+<a href="https://siril.org/" rel="noopener"><b>Siril</b><span>Stacks and processes deep-sky images</span><i>Free</i></a>
+<a href="https://github.com/deepskystacker/DSS/releases" rel="noopener"><b>DeepSkyStacker</b><span>Simple deep-sky stacking</span><i>Free</i></a>
+<a href="https://www.astronomie.be/registax/" rel="noopener"><b>RegiStax</b><span>Stacks and sharpens Moon and planet videos</span><i>Free</i></a>
+</div>
+<div class="step"><p class="sw-label">4 · Process</p>
+<a><b>AstroWizard</b><span>Guided, beginner-friendly processing</span><i>Free</i></a>
+<a href="https://www.graxpert.com/" rel="noopener"><b>GraXpert</b><span>Removes light-pollution gradients and noise</span><i>Free</i></a>
+<a href="https://www.starnetastro.com/" rel="noopener"><b>StarNet</b><span>Removes stars so the nebula can be worked on</span><i>Free</i></a>
+</div>
+</div>
+</section>
 </div>
 </div></section>
 
