@@ -43,6 +43,12 @@ html{scroll-padding-top:24px;scroll-behavior:smooth}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--acc);color:#07090f;font-weight:600;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid #333b4c}
 .hero .btn{margin-top:32px}
+.slides{position:absolute;inset:0;display:none}
+.slides.has{display:block}
+.slides>div{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.04);transition:opacity 2.4s ease,transform 12s linear}
+.slides>div.on{opacity:1;transform:scale(1.1)}
+.slides::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,9,15,.95) 0%,rgba(7,9,15,.45) 50%,rgba(7,9,15,.6) 100%)}
+.cap{position:absolute;right:max(5vw,16px);bottom:20px;margin:0;font-size:13px;color:var(--dim);z-index:1}
 </style>
 <header class="hero">
 <svg class="sky" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -63,6 +69,8 @@ html{scroll-padding-top:24px;scroll-behavior:smooth}
 </g>
 <circle cx="1137" cy="497" r="2.2" fill="#f2c46d"/>
 </svg>
+<div class="slides" id="slides" aria-hidden="true"></div>
+<p class="cap" id="cap"></p>
 <div class="wrap" style="position:relative;display:flex;flex-direction:column;flex:1;width:100%">
 <nav class="nav" aria-label="Main">
 <a class="logo" href="#top" id="top"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f2c46d" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 15c4-1 14-5 18-9"/></svg>Dark Sky Notes</a>
@@ -185,6 +193,23 @@ figcaption p{margin:4px 0 0;font-size:14px;color:var(--faint)}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// hero photo rotation. Add your photos to images/hero/ and list them here.
+// Only files that actually load are shown; with none, the drawn night sky stays.
+const heroPhotos=[
+ {src:'images/hero/hero-1.jpg',name:'Orion Nebula (M42)'},
+ {src:'images/hero/hero-2.jpg',name:'Andromeda Galaxy (M31)'},
+ {src:'images/hero/hero-3.jpg',name:'Milky Way core'},
+ {src:'images/hero/hero-4.jpg',name:'Pleiades (M45)'}];
+const SLIDE_SECONDS=9;
+{const box=$('slides'),cap=$('cap'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ Promise.all(heroPhotos.map(p=>new Promise(ok=>{const im=new Image();im.onload=()=>ok(p);im.onerror=()=>ok(null);im.src=p.src}))).then(list=>{
+  const good=list.filter(Boolean);if(!good.length)return;
+  box.innerHTML=good.map(p=>`<div style="background-image:url('${encodeURI(p.src)}')"></div>`).join('');box.classList.add('has');
+  const els=[...box.children];let i=0;
+  const show=k=>{els.forEach((e,j)=>e.classList.toggle('on',j===k));cap.textContent=good[k].name};
+  show(0);if(still||good.length<2)return;
+  setInterval(()=>{if(document.hidden)return;i=(i+1)%good.length;show(i)},SLIDE_SECONDS*1000)})}
 
 // stars
 let st='',seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
