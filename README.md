@@ -1,6 +1,6 @@
 # Photon Pounder
 
-Astrophotography website: gallery, live sky-tonight forecast, and a club newsletter.
+Astrophotography website: photo gallery and a live sky-tonight forecast. Live at **https://pnipper.github.io/dark-sky-notes/**
 
 Shot from Greenville, South Carolina. Repo name kept as `dark-sky-notes` so existing links keep working.
 
@@ -18,7 +18,7 @@ The site is served with GitHub Pages from the `main` branch, root folder.
 ## Roadmap
 
 1. ✅ Fill in the site: real photos, site name (Photon Pounder), gear, and contact via X and TikTok
-2. Put it on the web: GitHub Pages (free), then a custom domain later if wanted
+2. ✅ Put it on the web: GitHub Pages (free) at https://pnipper.github.io/dark-sky-notes/ (custom domain later if wanted)
 3. Join the club signup and a visitor counter
 4. Newsletter agent: monthly or weekly issue with events, moon phases, weather and short writings
 5. Alerts: clear nights, aurora warnings, meteor shower peaks
