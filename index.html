@@ -204,7 +204,7 @@ figcaption p{margin:4px 0 0;font-size:14px;color:var(--faint)}
 </ul>
 </div>
 <div class="club-slot" id="clubSlot">
-<div class="club-soon"><b style="color:var(--ink)">Signups open soon.</b> Until then, follow along on <a href="https://x.com/TCryptopouner4" rel="noopener">X</a> or <a href="https://www.tiktok.com/@nipperdeepsky" rel="noopener">TikTok</a>.</div>
+<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="4a5e3ef9-0f69-4afc-870a-171139203f15"></script>
 </div>
 </div>
 </div></section>
@@ -227,20 +227,10 @@ figcaption p{margin:4px 0 0;font-size:14px;color:var(--faint)}
 
 <script>
 // ---- Club signup and visitor counter settings ----
-// BEEHIIV_FORM: the address inside the iframe of your beehiiv embed code
-//   (looks like https://subscribe-forms.beehiiv.com/xxxxxxxx-...). Leave '' to show "Signups open soon".
+// The beehiiv signup form is the loader script inside #clubSlot in the Join the club section.
 // GOATCOUNTER: your GoatCounter code (the "mysite" in mysite.goatcounter.com). Leave '' to hide the counter.
-const BEEHIIV_FORM = '';
 const GOATCOUNTER = 'photonpounder';
 {
-  if (/^https:\/\/subscribe-forms\.beehiiv\.com\/[\w-]+$/.test(BEEHIIV_FORM)) {
-    const f = document.createElement('iframe');
-    f.src = BEEHIIV_FORM; f.className = 'beehiiv-embed'; f.title = 'Join the Photon Pounder club';
-    f.setAttribute('data-test-id', 'beehiiv-embed'); f.setAttribute('frameborder', '0'); f.setAttribute('scrolling', 'no');
-    f.style.cssText = 'width:100%;height:320px;margin:0;border-radius:16px;background-color:transparent;box-shadow:none;max-width:100%';
-    const slot = document.getElementById('clubSlot'); slot.innerHTML = ''; slot.appendChild(f);
-    const sc = document.createElement('script'); sc.async = true; sc.src = 'https://subscribe-forms.beehiiv.com/embed.js'; document.head.appendChild(sc);
-  }
   if (/^[a-z0-9-]+$/.test(GOATCOUNTER)) {
     const sc = document.createElement('script'); sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
     sc.setAttribute('data-goatcounter', 'https://' + GOATCOUNTER + '.goatcounter.com/count'); document.head.appendChild(sc);
