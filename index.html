@@ -53,6 +53,15 @@ html{scroll-padding-top:24px;scroll-behavior:smooth}
 .slides>div.on{opacity:1;transform:scale(1.1)}
 .slides::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,9,15,.95) 0%,rgba(7,9,15,.45) 50%,rgba(7,9,15,.6) 100%)}
 .cap{position:absolute;right:max(5vw,16px);bottom:20px;margin:0;font-size:13px;color:var(--dim);z-index:1}
+.club{display:flex;flex-wrap:wrap;gap:32px 56px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(28px,4vw,48px)}
+.club ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.club li{display:flex;gap:12px;align-items:flex-start;color:var(--dim)}
+.club li b{color:var(--ink);font-weight:600}
+.club li span.i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#171c28;color:var(--acc);font-size:14px}
+.club-slot{flex:1 1 340px;min-height:120px}
+.club-soon{border:1px dashed #333b4c;border-radius:16px;padding:24px;color:var(--dim)}
+.visits{display:none;align-items:center;gap:8px}
+.visits.on{display:inline-flex}
 </style>
 <header class="hero">
 <svg class="sky" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -78,7 +87,7 @@ html{scroll-padding-top:24px;scroll-behavior:smooth}
 <div class="wrap" style="position:relative;display:flex;flex-direction:column;flex:1;width:100%">
 <nav class="nav" aria-label="Main">
 <a class="logo" href="#top" id="top"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f2c46d" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 15c4-1 14-5 18-9"/></svg>Photon Pounder</a>
-<div class="links"><a href="#sky">Sky tonight</a><a href="#gallery">Gallery</a><a href="#gear">Gear</a><a href="#about">About</a><a class="cta" href="#about">Contact</a></div>
+<div class="links"><a href="#sky">Sky tonight</a><a href="#gallery">Gallery</a><a href="#gear">Gear</a><a href="#about">About</a><a href="#about">Contact</a><a class="cta" href="#club">Join the club</a></div>
 </nav>
 <div class="hero-copy">
 <h1>Light that travelled a long way to get here.</h1>
@@ -182,6 +191,24 @@ figcaption p{margin:4px 0 0;font-size:14px;color:var(--faint)}
 </div>
 </div></section>
 
+<section id="club" class="band" style="padding-top:0"><div class="wrap">
+<div class="club">
+<div style="flex:1 1 420px">
+<h2 style="font-size:clamp(28px,3.4vw,40px)">Join the Photon Pounder club</h2>
+<p style="margin:14px 0 0;color:var(--dim);max-width:560px">A free newsletter for anyone who likes looking up. No spam, unsubscribe any time.</p>
+<ul>
+<li><span class="i">☾</span><span><b>What's up this month:</b> meteor showers, planets, eclipses and the best targets to shoot.</span></li>
+<li><span class="i">◐</span><span><b>Moon phases:</b> which nights are dark enough for deep-sky imaging.</span></li>
+<li><span class="i">☁</span><span><b>Clear-sky outlook</b> and short notes from my nights behind the telescope.</span></li>
+<li><span class="i">✦</span><span><b>Alerts</b> when something can't wait: aurora chances, a rare clear night, a shower peak.</span></li>
+</ul>
+</div>
+<div class="club-slot" id="clubSlot">
+<div class="club-soon"><b style="color:var(--ink)">Signups open soon.</b> Until then, follow along on <a href="https://x.com/TCryptopouner4" rel="noopener">X</a> or <a href="https://www.tiktok.com/@nipperdeepsky" rel="noopener">TikTok</a>.</div>
+</div>
+</div>
+</div></section>
+
 <section id="about" class="band" style="padding-top:0"><div class="wrap">
 <div class="about">
 <div class="avatar"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#8c92a0" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
@@ -196,8 +223,33 @@ figcaption p{margin:4px 0 0;font-size:14px;color:var(--faint)}
 </div>
 </div></section>
 
-<footer style="border-top:1px solid var(--line)"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:28px max(5vw,16px) 48px;font-size:14px;color:var(--faint)"><span>© 2026 Photon Pounder. All photos are my own.</span><a href="#top" style="color:var(--faint)">Back to top</a></div></footer>
+<footer style="border-top:1px solid var(--line)"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:28px max(5vw,16px) 48px;font-size:14px;color:var(--faint)"><span>© 2026 Photon Pounder. All photos are my own.</span><span class="visits" id="visits" title="Visits counted by GoatCounter, no cookies">✦ <span id="visitCount"></span> visits</span><a href="#top" style="color:var(--faint)">Back to top</a></div></footer>
 
+<script>
+// ---- Club signup and visitor counter settings ----
+// BEEHIIV_FORM: the address inside the iframe of your beehiiv embed code
+//   (looks like https://subscribe-forms.beehiiv.com/xxxxxxxx-...). Leave '' to show "Signups open soon".
+// GOATCOUNTER: your GoatCounter code (the "mysite" in mysite.goatcounter.com). Leave '' to hide the counter.
+const BEEHIIV_FORM = '';
+const GOATCOUNTER = '';
+{
+  if (/^https:\/\/subscribe-forms\.beehiiv\.com\/[\w-]+$/.test(BEEHIIV_FORM)) {
+    const f = document.createElement('iframe');
+    f.src = BEEHIIV_FORM; f.className = 'beehiiv-embed'; f.title = 'Join the Photon Pounder club';
+    f.setAttribute('data-test-id', 'beehiiv-embed'); f.setAttribute('frameborder', '0'); f.setAttribute('scrolling', 'no');
+    f.style.cssText = 'width:100%;height:320px;margin:0;border-radius:16px;background-color:transparent;box-shadow:none;max-width:100%';
+    const slot = document.getElementById('clubSlot'); slot.innerHTML = ''; slot.appendChild(f);
+    const sc = document.createElement('script'); sc.async = true; sc.src = 'https://subscribe-forms.beehiiv.com/embed.js'; document.head.appendChild(sc);
+  }
+  if (/^[a-z0-9-]+$/.test(GOATCOUNTER)) {
+    const sc = document.createElement('script'); sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
+    sc.setAttribute('data-goatcounter', 'https://' + GOATCOUNTER + '.goatcounter.com/count'); document.head.appendChild(sc);
+    fetch('https://' + GOATCOUNTER + '.goatcounter.com/counter/TOTAL.json').then(r => r.ok ? r.json() : null).then(d => {
+      if (d && d.count) { document.getElementById('visitCount').textContent = d.count; document.getElementById('visits').classList.add('on'); }
+    }).catch(() => {});
+  }
+}
+</script>
 <script>
 {
 const $=id=>document.getElementById(id);
