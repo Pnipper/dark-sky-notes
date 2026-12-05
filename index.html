@@ -205,6 +205,7 @@ figcaption p{margin:4px 0 0;font-size:14px;color:var(--faint)}
 </div>
 <div class="club-slot" id="clubSlot">
 <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="4a5e3ef9-0f69-4afc-870a-171139203f15"></script>
+<p class="note" id="clubAlt" style="margin-top:10px">Form not showing? <a href="https://photonpounder.beehiiv.com/subscribe" rel="noopener">Join on the club page →</a></p>
 <div class="club-soon" id="clubFallback" style="display:none"><b style="color:var(--ink)">Join with one click.</b> The signup box didn't load here (an ad blocker can hide it).<br><a class="btn" style="margin-top:14px" href="https://photonpounder.beehiiv.com/subscribe" rel="noopener">Join the club</a></div>
 </div>
 <script>
@@ -216,7 +217,7 @@ figcaption p{margin:4px 0 0;font-size:14px;color:var(--faint)}
     const f = slot.querySelector('iframe');
     const shown = f && f.parentElement.getBoundingClientRect().height > 40;
     if (shown) { clearInterval(t); return; }
-    if (++checks >= 8) { clearInterval(t); document.getElementById('clubFallback').style.display = 'block'; }
+    if (++checks >= 8) { clearInterval(t); document.getElementById('clubFallback').style.display = 'block'; document.getElementById('clubAlt').style.display = 'none'; }
   }, 1000);
 })();
 </script>
