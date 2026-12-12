@@ -87,7 +87,7 @@ html{scroll-padding-top:24px;scroll-behavior:smooth}
 <div class="wrap" style="position:relative;display:flex;flex-direction:column;flex:1;width:100%">
 <nav class="nav" aria-label="Main">
 <a class="logo" href="#top" id="top"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f2c46d" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 15c4-1 14-5 18-9"/></svg>Photon Pounder</a>
-<div class="links"><a href="#sky">Sky tonight</a><a href="#gallery">Gallery</a><a href="#gear">Gear</a><a href="#about">About</a><a href="#about">Contact</a><a class="cta" href="#club">Join the club</a></div>
+<div class="links"><a href="#sky">Sky tonight</a><a href="#newmoon">New moon guide</a><a href="#gallery">Gallery</a><a href="#gear">Gear</a><a href="#about">About</a><a href="#about">Contact</a><a class="cta" href="#club">Join the club</a></div>
 </nav>
 <div class="hero-copy">
 <h1>Light that travelled a long way to get here.</h1>
@@ -154,6 +154,134 @@ html{scroll-padding-top:24px;scroll-behavior:smooth}
 </div>
 </div>
 </div></section>
+
+<style>
+/* New moon guide: when to shoot faint targets, and what to shoot. */
+.nm-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-bottom:64px}
+.nm-why p{margin:0 0 14px;color:var(--dim);max-width:640px}
+.nm-why p b{color:var(--ink);font-weight:500}
+.nm-strip{display:block;width:100%;height:auto;margin-top:20px}
+.nm-legend{display:grid;grid-template-columns:2fr 5fr 2fr;gap:8px;margin-top:8px;font-size:13px;color:var(--faint);text-align:center;line-height:1.35}
+.nm-legend b{display:block;color:var(--acc);font-weight:500}
+.nm-next{display:flex;flex-direction:column;gap:16px;align-self:start}
+.nm-list{list-style:none;margin:0;padding:0}
+.nm-list li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.nm-list li:first-child{border-top:0;padding-top:4px}
+.nm-list b{font:500 22px 'Space Grotesk',sans-serif;white-space:nowrap}
+.nm-list span{color:var(--dim);font-size:15px}
+.nm-list em{font-style:normal;color:var(--good)}
+.nm-h{font-size:clamp(24px,2.8vw,32px);margin:0 0 10px}
+.nm-lead{margin:0 0 28px;color:var(--dim);max-width:680px}
+.nm-plan{margin-bottom:64px}
+.nm-plan .step>div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--dim);font-size:15px;height:100%}
+.nm-plan .step>div b{display:block;color:var(--ink);font-size:17px;font-weight:500;margin-bottom:4px}
+.nm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:32px 24px;margin-bottom:64px}
+.nm-grid .shot{aspect-ratio:3/2}
+.nm-blank{height:100%;display:flex;align-items:flex-end;padding:14px 16px;font-size:13px;color:var(--faint);background:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 64% 14%,#fff,transparent),radial-gradient(1.5px 1.5px at 38% 58%,#fff,transparent),radial-gradient(1px 1px at 82% 46%,#fff,transparent),radial-gradient(1px 1px at 24% 80%,#fff,transparent),radial-gradient(1.5px 1.5px at 72% 76%,#fff,transparent),radial-gradient(1px 1px at 52% 34%,#cfd8ff,transparent),radial-gradient(1px 1px at 90% 88%,#fff,transparent),#0b0e16}
+.nm-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.nm-tags i{font-style:normal;font-size:12px;color:var(--dim);border:1px solid #2c3343;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.nm-tags i.e{color:var(--good);border-color:#2c4a35}
+.nm-tags i.p{color:var(--acc);border-color:#5a4a2a}
+.nm-grid figcaption p.tip{font-size:15px;color:var(--dim);margin:0}
+.nm-grid figcaption p.got{font-size:13px;color:var(--faint);margin:8px 0 0}
+.nm-tips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 32px}
+.nm-tips li{border-top:2px solid #2c3343;padding-top:16px;color:var(--dim);font-size:15px}
+.nm-tips li:first-child{border-color:var(--acc)}
+.nm-tips li b{display:block;color:var(--ink);font-size:17px;font-weight:500;margin-bottom:4px}
+@media(max-width:860px){.nm-top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="newmoon" class="band" style="border-top:1px solid var(--line)"><div class="wrap sec">
+<div class="sky-head"><div><h2>New moon guide</h2><p class="sub">When to shoot the faint stuff, and six winter targets to start with.</p></div></div>
+
+<div class="nm-top">
+<div class="nm-why">
+<p>Moonlight is the brightest light pollution there is. Even a half moon lights up the whole sky enough to drown faint nebulae and galaxies. So deep-sky imagers plan around the <b>new moon</b>, when the moon sits beside the sun and stays out of the night sky.</p>
+<p>The best stretch runs from about <b>three nights before new moon to one night after</b>, when there's no moon from dusk to dawn. The nights on either side still give you dark hours. Before it, the moon rises late, so the evening is dark. After it, a thin moon sets soon after the sun.</p>
+<p>Bright targets like the Orion Nebula, star clusters, planets and the Moon itself work on any night. Save the dark ones for the faint stuff.</p>
+<svg class="nm-strip" viewBox="0 0 612 80" role="img" aria-label="Moon phases from five days before new moon to three days after. The five nights from three days before to one day after are marked as the darkest."><rect x="139" y="4" width="334" height="72" rx="16" fill="#f2c46d" fill-opacity=".07" stroke="#f2c46d" stroke-opacity=".45"/><circle cx="34" cy="40" r="22" fill="#151a25" stroke="#2c3343"/><path d="M34 18A22 22 0 0 0 34 62A10.7 22 0 0 1 34 18Z" fill="#ece9e2"/><circle cx="102" cy="40" r="22" fill="#151a25" stroke="#2c3343"/><path d="M102 18A22 22 0 0 0 102 62A14.5 22 0 0 1 102 18Z" fill="#ece9e2"/><circle cx="170" cy="40" r="22" fill="#151a25" stroke="#2c3343"/><path d="M170 18A22 22 0 0 0 170 62A17.7 22 0 0 1 170 18Z" fill="#ece9e2"/><circle cx="238" cy="40" r="22" fill="#151a25" stroke="#2c3343"/><path d="M238 18A22 22 0 0 0 238 62A20.0 22 0 0 1 238 18Z" fill="#ece9e2"/><circle cx="306" cy="40" r="22" fill="#151a25" stroke="#2c3343"/><path d="M306 18A22 22 0 0 0 306 62A21.5 22 0 0 1 306 18Z" fill="#ece9e2"/><circle cx="374" cy="40" r="22" fill="#151a25" stroke="#2c3343"/><circle cx="442" cy="40" r="22" fill="#151a25" stroke="#2c3343"/><path d="M442 18A22 22 0 0 1 442 62A21.5 22 0 0 0 442 18Z" fill="#ece9e2"/><circle cx="510" cy="40" r="22" fill="#151a25" stroke="#2c3343"/><path d="M510 18A22 22 0 0 1 510 62A20.0 22 0 0 0 510 18Z" fill="#ece9e2"/><circle cx="578" cy="40" r="22" fill="#151a25" stroke="#2c3343"/><path d="M578 18A22 22 0 0 1 578 62A17.7 22 0 0 0 578 18Z" fill="#ece9e2"/></svg>
+<div class="nm-legend" aria-hidden="true"><span>Moon rises late: dark evenings</span><span><b>Darkest nights</b>No moon all night</span><span>Moon sets early: dark after it sets</span></div>
+</div>
+<div class="card nm-next">
+<p class="label">Next dark windows</p>
+<ul class="nm-list" id="nmList"><li><span>Working out the dates…</span></li></ul>
+<p class="note" style="margin:0">New moon dates are worked out on this page for your own time zone. The darkest nights shift by a day or so with where you live. Exact times are on the <a href="https://aa.usno.navy.mil/data/MoonPhases" rel="noopener">US Naval Observatory moon phase table</a>.</p>
+</div>
+</div>
+
+<div class="nm-plan">
+<h3 class="nm-h">Plan a night in three steps</h3>
+<p class="nm-lead">Everything here is free.</p>
+<div class="sw">
+<div class="step"><p class="sw-label">1 · Pick the window</p><div><b>Find the new moon</b>Use the dates above, or any moon phase calendar. Aim for the darkest nights, and keep the nights on either side as backups.</div></div>
+<div class="step"><p class="sw-label">2 · Check the dark hours</p><div><b>Know when it's truly dark</b>Full darkness starts once the sun is 18° below the horizon, often over an hour after sunset. <a href="https://stellarium.org/" rel="noopener">Stellarium</a>, a free planetarium app, shows that time, moonrise and moonset, and how high each target climbs from your town.</div></div>
+<div class="step"><p class="sw-label">3 · Check the clouds</p><div><b>Look at Sky tonight</b>The <a href="#sky">Sky tonight</a> forecast at the top of this page shows cloud cover hour by hour for your town. Clear and moonless is the night to set up.</div></div>
+</div>
+</div>
+
+<h3 class="nm-h">Six winter targets for a small telescope</h3>
+<p class="nm-lead">Months are the best evenings for the Northern Hemisphere, at about the latitude of the US. Sizes compare to the full moon, which is half a degree across. A 60 to 80 mm refractor with a typical astro color camera sees about 1 to 2 degrees.</p>
+<div class="nm-grid" id="nmGrid"></div>
+
+<h3 class="nm-h">Tips for small refractors and color cameras</h3>
+<p class="nm-lead">A one-shot-color camera records red, green and blue in one go, so there's no filter wheel to manage. These habits matter more than the gear.</p>
+<ul class="nm-tips">
+<li><b>Total time matters most</b>Two hours of short frames beats twenty minutes of anything. Spread a faint target over several nights of the same window, and the stacking program combines them.</li>
+<li><b>Keep each frame short</b>With guiding, 60 to 180 seconds per frame is plenty. On a tracking mount without guiding, try 15 to 30 seconds and take more of them.</li>
+<li><b>Choose filters by target</b>Many astro color cameras have a clear front window, so add a UV/IR cut filter to keep stars small. A dual-band filter helps red nebulae from town, but take it off for galaxies, clusters and blue dust like the Pleiades.</li>
+<li><b>Take flats and darks</b>Before you move the camera or touch the focus, shoot flats against an evenly lit white screen. Darks match your frame length and camera temperature. Stacking with them clears dust shadows and noise.</li>
+<li><b>Focus, then focus again</b>A Bahtinov mask makes focusing easy. Check again after an hour or two, because the telescope shifts focus as the night cools.</li>
+<li><b>Keep the dew off</b>Winter nights are damp. A dew heater band around the front of the telescope keeps the lens clear all night.</li>
+</ul>
+<p class="note" style="margin-top:28px">To stack and process the results, the free programs in the <a href="#gear">Gear</a> section are all you need.</p>
+</div></section>
+<script>
+// New moon guide: next dark windows and the winter target cards.
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Time of new moon number k (k=0 near 2000 Jan 6), from Meeus, Astronomical Algorithms, ch. 49. Good to about a minute.
+const newMoon=k=>{const T=k/1236.85,r=Math.PI/180,s=x=>Math.sin(x*r);
+ let jd=2451550.09766+29.530588861*k+.00015437*T*T-.00000015*T**3+.00000000073*T**4;
+ const E=1-.002516*T-.0000074*T*T,
+  M=2.5534+29.1053567*k-.0000014*T*T-.00000011*T**3,
+  m=201.5643+385.81693528*k+.0107582*T*T+.00001238*T**3-.000000058*T**4,
+  F=160.7108+390.67050284*k-.0016118*T*T-.00000227*T**3+.000000011*T**4,
+  O=124.7746-1.56375588*k+.0020672*T*T+.00000215*T**3;
+ jd+=-.4072*s(m)+.17241*E*s(M)+.01608*s(2*m)+.01039*s(2*F)+.00739*E*s(m-M)-.00514*E*s(m+M)+.00208*E*E*s(2*M)
+  -.00111*s(m-2*F)-.00057*s(m+2*F)+.00056*E*s(2*m+M)-.00042*s(3*m)+.00042*E*s(M+2*F)+.00038*E*s(M-2*F)
+  -.00024*E*s(2*m-M)-.00017*s(O)-.00007*s(m+2*M)+.00004*s(2*m-2*F)+.00004*s(3*M)+.00003*s(m+M-2*F)
+  +.00003*s(2*m+2*F)-.00003*s(m+M+2*F)+.00003*s(m-M+2*F)-.00002*s(m-M-2*F)-.00002*s(3*m+M)+.00002*s(4*m);
+ return new Date((jd-2440587.5)*864e5-69e3)};
+const day=(d,n,h=0)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,h);
+const md=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const now=new Date(),windows=[];
+let k=Math.floor((now.getFullYear()+now.getMonth()/12-2000)*12.3685)-2;
+while(windows.length<3){const t=newMoon(k++),nm=day(t,0),a=day(nm,-3),b=day(nm,1);
+ if(day(b,1,6)<=now)continue; // that window's last night is over
+ windows.push({nm,a,b,on:now>=day(a,0,12)})}
+const span=(a,b)=>a.getMonth()===b.getMonth()?`${md(a)} to ${b.getDate()}`:`${md(a)} to ${md(b)}`;
+$('nmList').innerHTML=windows.map(w=>{const y=w.nm.getFullYear()!==now.getFullYear()?`, ${w.nm.getFullYear()}`:'';
+ return `<li><b>${w.nm.toLocaleDateString('en-US',{weekday:'short'})}, ${md(w.nm)}${y}</b><span>${w.on?'<em>On now.</em> ':''}Darkest nights: evenings of ${span(w.a,w.b)}</span></li>`}).join('');
+
+// Winter targets. img is a photo from the gallery; leave it '' for a starry stand-in.
+const targets=[
+ {n:'Orion Nebula (M42)',img:'images/gallery/m42.jpg',lvl:'Easiest',e:1,when:'Dec to Feb',size:'About 1°',
+  tip:'The brightest nebula in the sky, so it shows after a few minutes. The core burns out fast; add a set of 10 to 30 second frames to keep detail there. It also copes with some moonlight.'},
+ {n:'Pleiades (M45)',img:'',lvl:'Easy to find',e:1,when:'Nov to Feb',size:'About 2°',
+  tip:'A star cluster wrapped in faint blue dust that only shows under dark skies, so it is a true new moon target. Leave light-pollution filters off. With a longer focal length, frame the bright center.'},
+ {n:'Horsehead and Flame (IC 434, NGC 2024)',img:'images/gallery/horsehead.jpg',lvl:'Needs patience',e:0,when:'Dec to Feb',size:'About 1° for both',
+  tip:'Both fit in one frame. The glow is mostly deep-red hydrogen light, which a color camera gathers slowly, so plan on a few hours in total. Keep the bright star Alnitak just inside the frame on the Flame side.',
+  got:'In the gallery: 1 h 52 min with a DWARF mini smart telescope.'},
+ {n:'Rosette Nebula (NGC 2237)',img:'images/gallery/rosette.jpg',lvl:'Good second target',e:1,when:'Dec to Mar',size:'About 1.3°',
+  tip:'A big red ring around a cluster of young stars that fills a small refractor’s frame. From town, a dual-band filter makes it stand out.',
+  got:'In the gallery: 30 min with a DWARF mini smart telescope.'},
+ {n:'Christmas Tree and Cone (NGC 2264)',img:'images/gallery/cone.jpg',lvl:'Good second target',e:1,when:'Dec to Mar',size:'About 1°',
+  tip:'Bright blue stars in the shape of an upside-down tree, with the dark Cone at the tip and faint red gas around both. It rises just after Orion, so it makes an easy second target for the night.'},
+ {n:'Bode’s and Cigar Galaxies (M81, M82)',img:'',lvl:'Needs patience',e:0,when:'Jan to May',size:'About 1° for both',
+  tip:'Two bright galaxies about two-thirds of a degree apart, so they share one frame. From most of the US they never set, which makes them a good late-night target. Give them hours and no dual-band filter.'}];
+$('nmGrid').innerHTML=targets.map(t=>`<figure><div class="shot">${t.img?`<img src="${encodeURI(t.img)}" alt="${esc(t.n)}" loading="lazy" decoding="async">`:'<div class="nm-blank">Not in the gallery yet</div>'}</div><figcaption><h3>${esc(t.n)}</h3><div class="nm-tags"><i class="${t.e?'e':'p'}">${esc(t.lvl)}</i><i>${esc(t.when)}</i><i>${esc(t.size)}</i></div><p class="tip">${esc(t.tip)}</p>${t.got?`<p class="got">${esc(t.got)}</p>`:''}</figcaption></figure>`).join('');
+}
+</script>
 
 <style>
 .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}

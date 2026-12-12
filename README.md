@@ -8,9 +8,10 @@ Shot from Greenville, South Carolina. Repo name kept as `dark-sky-notes` so exis
 
 ## What's here
 
-- `index.html` is the whole site in one page: hero, Sky tonight forecast, gallery, gear, about and footer.
+- `index.html` is the whole site in one page: hero, Sky tonight forecast, New moon guide, gallery, gear, about and footer.
 - `images/hero/` holds the rotating home-page backgrounds; `images/gallery/` holds the gallery photos (1200 px wide web copies).
 - **Sky tonight** gets live cloud cover, humidity, temperature, wind and sunset times from [Open-Meteo](https://open-meteo.com/), which is free and needs no API key. It defaults to Greenville, SC. Visitors can search a city or ZIP code or use their own location. Moon phase is calculated in the page.
+- **New moon guide:** a beginner section on dark-sky windows. The next three new moons are worked out in the page (Meeus formula, accurate to about a minute), with six winter targets that reuse gallery photos. Update the `targets` list in that section as the seasons change.
 - If the forecast can't be reached, the page falls back to clearly labelled sample conditions.
 - **Join the club:** a free newsletter signup run by [beehiiv](https://www.beehiiv.com/) (publication *Photon Pounder*, free plan). The embedded form is the beehiiv loader script in the `#club` section. If an ad blocker hides it, the page shows a direct link to [photonpounder.beehiiv.com/subscribe](https://photonpounder.beehiiv.com/subscribe) instead. New members confirm by email, then get a welcome email.
 - **Visitor counter:** [GoatCounter](https://www.goatcounter.com/) (account `photonpounder`), privacy-friendly with no cookies. The total shows in the footer.
